@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stagehand for Drop-in Circling Documentation</title>
+    
+    <style>
+      :root {
+        color-scheme: light;
+        --text: #17202a;
+        --muted: #5d6877;
+        --rule: #d8dee8;
+        --link: #0b5cad;
+        --bg: #ffffff;
+        --soft: #f6f8fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      main {
+        width: min(820px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 56px 0 72px;
+      }
+
+      header {
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 34px;
+        line-height: 1.15;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin: 34px 0 10px;
+        font-size: 22px;
+        line-height: 1.3;
+        letter-spacing: 0;
+      }
+
+      p, li {
+        font-size: 16px;
+      }
+
+      p {
+        margin: 0 0 16px;
+      }
+
+      ul {
+        margin: 0 0 18px;
+        padding-left: 24px;
+      }
+
+      a {
+        color: var(--link);
+      }
+
+      code {
+        background: var(--soft);
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+
+      .updated {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .notice {
+        background: var(--soft);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        margin: 22px 0 0;
+        padding: 16px 18px;
+      }
+    </style>
+
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Stagehand for Drop-in Circling Documentation</h1>
+        <p class="updated">Last updated: December 1, 2026</p>
+      </header>
+
+      <p>Stagehand runs the breakout rooms for a drop-in circling evening: check-ins in rooms of three, a game in
+      pairs, then two circles in the same rooms, with facilitators moving on one room between the circles.</p>
+      <h2>Install</h2>
+      <ul>
+        <li><strong>Mac (macOS 14 or later):</strong> open the DMG and drag Stagehand to Applications. The app is
+        signed and notarized by Apple.</li>
+        <li><strong>Windows (64-bit Windows 10 or 11):</strong> run the Stagehand Setup installer; no administrator
+        rights are needed.</li>
+      </ul>
+      <h2>Authorize and Join</h2>
+      <ol>
+        <li>Open Stagehand and click <strong>Sign in with Zoom</strong>. Zoom's authorization page opens in your
+        browser; approve Stagehand for Drop-in Circling.</li>
+        <li>Paste the meeting link (or enter the meeting ID and passcode), check <strong>Join as</strong>, and click
+        <strong>Join meeting</strong>.</li>
+        <li>Ask the meeting host to make Stagehand a <strong>co-host</strong>. Until then it can see the meeting but
+        cannot open rooms or send prompts.</li>
+      </ol>
+      <h2>Plan the Evening</h2>
+      <ul>
+        <li><strong>Roster:</strong> everyone in the meeting appears here. Mark facilitators, give them roles, tick
+        "New" for newcomers, and set the circle teams from the staff meeting.</li>
+        <li><strong>Check-ins, Game, Circle 1, Circle 2:</strong> each tab shows the planned rooms. Click a person,
+        then "Move here" to change a room; "Auto-assign again" starts over.</li>
+        <li><strong>Prompts:</strong> Check-ins and Game can link a prompt queue; click a time to include it in the
+        broadcast.</li>
+      </ul>
+      <h2>Run the Evening</h2>
+      <ul>
+        <li><strong>Open rooms in Zoom</strong> creates the rooms, places everyone, opens them and sends any linked
+        prompts. <strong>Close all rooms</strong> closes them with Zoom's countdown.</li>
+        <li>People who leave and rejoin are sent back to their room; the facilitator gets a chime and an alert.</li>
+        <li>Zoom does not let apps move the meeting host, so Stagehand sends the host a private chat naming their
+        room.</li>
+        <li><strong>Post Circle Schedule</strong> (Circle 1) and the <strong>Calendar</strong> tab's buttons post a
+        message or link to everyone in the meeting chat.</li>
+        <li>The title bar's running order shows where the evening is.</li>
+      </ul>
+      <h2>Settings</h2>
+      <p>The gear button holds the evening (start a new evening), appearance themes, the messages to everyone, and
+      every automatic rule with a switch.</p>
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li>"Needs host or co-host": ask the host to make Stagehand a co-host.</li>
+        <li>Zoom sign-in expired: click <strong>Sign in with Zoom</strong> again.</li>
+        <li>A message did not post: check that meeting chat is on and allowed to Everyone.</li>
+      </ul>
+      <h2>Remove the App</h2>
+      <ol>
+        <li>In Stagehand, click <strong>Change Zoom account</strong> to clear the hosted sign-in for this computer.</li>
+        <li>In the Zoom App Marketplace, open <strong>Manage</strong>, then <strong>Added Apps</strong>, and remove
+        Stagehand for Drop-in Circling. Zoom then stops all access for your account.</li>
+        <li>Delete Stagehand (Mac: drag it from Applications to the Bin; Windows: Settings, Apps) and, if you want,
+        its data folder: Mac <code>~/Library/Application Support/DropInPlanner</code>, Windows
+        <code>%LOCALAPPDATA%\DropInPlanner</code>.</li>
+      </ol>
+      <h2>Data Handling</h2>
+      <p>See the <a href="https://hanoutommyliu-source.github.io/stagehand-legal/privacy/">Privacy Policy</a>.</p>
+      <h2>Related Pages</h2><ul><li><a href="https://hanoutommyliu-source.github.io/stagehand-legal/documentation/">Documentation</a></li><li><a href="https://hanoutommyliu-source.github.io/stagehand-legal/support/">Support</a></li><li><a href="https://hanoutommyliu-source.github.io/stagehand-legal/privacy/">Privacy Policy</a></li><li><a href="https://hanoutommyliu-source.github.io/stagehand-legal/terms-of-use/">Terms of Use</a></li></ul>
+      <p class="notice">Stagehand for Drop-in Circling is designed for use with Zoom meetings by users who have the required meeting permissions. It is not affiliated with, endorsed by, or sponsored by Zoom Video Communications, Inc.</p>
+    </main>
+  </body>
+</html>

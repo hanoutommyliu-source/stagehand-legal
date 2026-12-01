@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stagehand for Drop-in Circling Privacy Policy</title>
+    
+    <style>
+      :root {
+        color-scheme: light;
+        --text: #17202a;
+        --muted: #5d6877;
+        --rule: #d8dee8;
+        --link: #0b5cad;
+        --bg: #ffffff;
+        --soft: #f6f8fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      main {
+        width: min(820px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 56px 0 72px;
+      }
+
+      header {
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 34px;
+        line-height: 1.15;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin: 34px 0 10px;
+        font-size: 22px;
+        line-height: 1.3;
+        letter-spacing: 0;
+      }
+
+      p, li {
+        font-size: 16px;
+      }
+
+      p {
+        margin: 0 0 16px;
+      }
+
+      ul {
+        margin: 0 0 18px;
+        padding-left: 24px;
+      }
+
+      a {
+        color: var(--link);
+      }
+
+      code {
+        background: var(--soft);
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+
+      .updated {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .notice {
+        background: var(--soft);
+        border: 1px solid var(--rule);
+        border-radius: 8px;
+        margin: 22px 0 0;
+        padding: 16px 18px;
+      }
+    </style>
+
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Stagehand for Drop-in Circling Privacy Policy</h1>
+        <p class="updated">Last updated: December 1, 2026</p>
+      </header>
+
+      <p>Stagehand for Drop-in Circling ("Stagehand") is a macOS and Windows app used by the facilitators of a drop-in circling event to plan
+      and run Zoom breakout rooms. This Privacy Policy explains how the app handles information.</p>
+      <h2>Information the App Uses</h2>
+      <ul>
+        <li>Zoom authorization information needed to join meetings and use permitted Zoom Meeting SDK features
+        (the Zoom permissions "View a user's token" and "View a user's ZAK token").</li>
+        <li>Meeting details entered by the user: meeting link or number, passcode, and the name the app joins as.</li>
+        <li>The display names of people in the meeting and their breakout-room status, as reported by Zoom while the
+        app is in the meeting, used to plan and fill breakout rooms.</li>
+        <li>Information the facilitator adds: facilitator roles, circle teams, "new participant" marks, room layouts,
+        prompts, the circle schedule and link buttons.</li>
+        <li>Attendance history: the dates each display name attended, kept so the app can suggest who is new.</li>
+        <li>If the user signs in to the optional shared queue library: the user's Zoom user ID, which Zoom provides
+        after the user authorizes the "View a user" permission, and the prompt queues the user loads or saves.</li>
+      </ul>
+      <h2>How Information Is Used</h2>
+      <p>Stagehand uses this information to authorize with Zoom, join the meeting the user enters, create breakout
+      rooms, assign and move participants, send breakout-room broadcast messages, post messages the user chooses to
+      the meeting chat, tell the host privately which room to join, and alert the facilitator when someone leaves or
+      rejoins. The Zoom user ID is used only to identify the owner of queues in the optional shared queue library.</p>
+      <h2>Storage</h2>
+      <p>Roster, roles, circle teams, room layouts, attendance history, prompts and settings are stored only on the
+      user's computer (macOS Application Support, or Windows local application data). They are not uploaded.</p>
+      <p>The app does not keep Zoom OAuth access or refresh tokens on the computer. The hosted backend, a Cloudflare
+      Worker operated by the developer, exchanges the Zoom authorization code and stores the Zoom OAuth tokens in
+      Cloudflare Workers KV under a random session ID for this app install, so it can issue short-lived join
+      credentials.</p>
+      <p>The optional shared queue library is the same service used by the developer's ZGB Native app. It is stored
+      in a Cloudflare D1 database and holds the user's Zoom user ID, their library role, the queues they save, and a
+      one-way hash of their library sign-in credential; the credential itself stays on the user's device (macOS
+      Keychain or Windows Credential Manager).</p>
+      <h2>Sharing and Disclosure</h2>
+      <p>Stagehand sends meeting requests to Zoom only to authorize, join, and carry out actions the facilitator
+      starts or turns on: opening and closing breakout rooms, moving participants, broadcasting prompts and posting
+      chat messages. Messages are sent to participants only when the facilitator chooses to send them. Stagehand does
+      not send participant names or attendance history to the developer or anyone else, does not sell personal
+      information, and does not send analytics or diagnostic reports. Cloudflare, as the hosting provider, and the
+      developer's Cloudflare account administrators can technically access stored backend data.</p>
+      <h2>Retention</h2>
+      <p>Local data stays on the computer until the user clears it (Settings, "Start a new evening" clears tonight's
+      roster and rooms) or deletes the app's data folder. Hosted OAuth tokens remain in Workers KV for the app
+      install's session until the user signs out ("Change Zoom account") or removes the app from Zoom. Shared queue
+      library entries remain until the user deletes them; a library sign-in expires after 30 days or at sign-out.</p>
+      <h2>User Choices and Data Subject Rights</h2>
+      <p>Users may remove the app from their Zoom account in the Zoom App Marketplace (Manage, Added Apps), use
+      "Change Zoom account" in the app to clear the hosted token for this install, sign out of the queue library,
+      and delete the app and its local data folder. Users may request access, correction, deletion, restriction,
+      objection or portability of personal information handled by the developer using the contact email on the
+      <a href="https://hanoutommyliu-source.github.io/stagehand-legal/support/">Support</a> page. Available rights depend on applicable law and location.</p>
+      <h2>Security</h2>
+      <p>Stagehand keeps event data local and uses Zoom authorization for Zoom access. Do not share meeting
+      passcodes, OAuth tokens or private credentials in support requests or public comments.</p>
+      <h2>Changes</h2>
+      <p>This policy may be updated as the app changes. The updated version will be posted at this address with a
+      new date.</p>
+      <h2>Contact</h2>
+      <p>For privacy questions, use the contact email on the <a href="https://hanoutommyliu-source.github.io/stagehand-legal/support/">Support</a> page.</p>
+      <p class="notice">Stagehand for Drop-in Circling is designed for use with Zoom meetings by users who have the required meeting permissions. It is not affiliated with, endorsed by, or sponsored by Zoom Video Communications, Inc.</p>
+    </main>
+  </body>
+</html>
