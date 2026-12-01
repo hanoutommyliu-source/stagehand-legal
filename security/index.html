@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stagehand security evidence</title><style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:11pt;line-height:1.45;color:#17202a;margin:28px}h1{font-size:20pt}h2{font-size:14pt;margin-top:20px;border-bottom:1px solid #ddd}code{background:#f3f4f6;padding:0 3px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #ccc;padding:4px 8px;font-size:10pt;text-align:left}</style></head><body><h1>Stagehand for Drop-in Circling: security evidence</h1>
+<p>Date: 1 December 2026. Developer: Halio (contact: tommy@halio.org).</p>
+<p>Stagehand for Drop-in Circling (&quot;Stagehand&quot;) is a native macOS and Windows app built on the same codebase as the developer&#x27;s ZGB Native app. It joins the user&#x27;s Zoom meeting with the Zoom Meeting SDK and runs breakout rooms. Its Zoom sign-in goes through a hosted Cloudflare Worker (<code>stagehand-auth</code>).</p>
+<h2>1. Secure software development process (SSDLC)</h2>
+<p><strong>Security requirements</strong></p>
+<ul>
+<li>Request only the Zoom scopes needed: <code>user:read:token</code> and <code>user:read:zak</code>.</li>
+<li>Never commit, package, or paste client secrets, OAuth tokens, meeting passcodes or SDK credentials. Worker secrets are set with <code>wrangler secret put</code> and are never stored in Git.</li>
+<li>The app never stores OAuth access or refresh tokens. The Worker exchanges the code server-side and stores tokens in Workers KV, keyed by a random session ID for each app install.</li>
+<li>Event data (roster, attendance history, room plans, prompts) stays on the user&#x27;s computer.</li>
+<li>Public pages are served over HTTPS with TLS 1.2 or higher.</li>
+</ul>
+<p><strong>Design review.</strong> Changes that touch sign-in, token handling, redirect URLs, data storage or what is sent to Zoom are reviewed before release. They are recorded in the repository&#x27;s design notes (<code>docs/drop-in-planner.md</code>).</p>
+<p><strong>Implementation controls</strong></p>
+<ul>
+<li>The Zoom integration sits behind <code>ZoomMeetingSDKAdapter</code> / <code>NativeZoomMeetingBridge</code> and <code>ZoomAuthBackendClient</code>.</li>
+<li>The Worker exposes a small route surface:</li>
+</ul>
+<p>  - <code>/health</code></p>
+<p>  - <code>/auth/zoom/start</code></p>
+<p>  - <code>/auth/zoom/callback</code></p>
+<p>  - <code>/auth/zoom/sign-out</code></p>
+<p>  - <code>/api/zoom/join-credentials</code></p>
+<ul>
+<li>The library routes are switched off in this Worker.</li>
+<li>OAuth state is signed, and PKCE verifiers expire after 10 minutes.</li>
+<li>Error messages never include secrets or tokens.</li>
+</ul>
+<p><strong>Verification gates before each release</strong></p>
+<ul>
+<li>Automated tests on each platform:</li>
+</ul>
+<p>  - macOS planner checks (<code>tools/check-planner-fixtures.sh</code>).</p>
+<p>  - .NET test suites: 168 core, 7 planner app and 25 ZGB app tests.</p>
+<p>  - Worker tests: 20.</p>
+<ul>
+<li>SAST with Semgrep.</li>
+<li>Dependency audit with <code>npm audit</code>.</li>
+<li>A DAST smoke test of the Worker&#x27;s routes.</li>
+<li>A TLS check of the public pages.</li>
+<li>Signed release builds:</li>
+</ul>
+<p>  - macOS: Developer ID, hardened runtime, notarized and stapled by Apple.</p>
+<p>  - Windows: per-user installer built from a recorded commit, with a SHA-256 checksum.</p>
+<p><strong>Source control.</strong> All changes are made in Git on feature branches and pushed to a private GitHub repository. Each commit message records the reason for the change.</p>
+<h2>2. SAST (static analysis)</h2>
+<ul>
+<li><strong>Tool:</strong> Semgrep 1.164.0, with the rule packs <code>p/javascript</code>, <code>p/swift</code> and <code>p/csharp</code>.</li>
+<li><strong>Scope:</strong> the macOS app and Stagehand target, the Worker source, and the Windows core, planner app and Zoom bridge services.</li>
+<li><strong>Result:</strong></li>
+</ul>
+<p>  - 61 files scanned, 0 findings.</p>
+<p>  - 13 C# files could not be parsed by Semgrep&#x27;s C# parser, because they use newer syntax such as primary constructors and file-scoped namespaces. Those files are covered by the .NET compiler&#x27;s analyzers and the test suites.</p>
+<ul>
+<li><strong>Artifact:</strong> <code>semgrep-sast-2026-12-01.json</code>.</li>
+</ul>
+<h2>3. Dependency audit</h2>
+<ul>
+<li><strong>Tool:</strong> <code>npm audit</code>, run on the Worker project.</li>
+<li><strong>Runtime dependencies of the deployed Worker:</strong> none. Its only package is the development tool <code>wrangler</code>.</li>
+<li><strong>Result:</strong></li>
+</ul>
+<p>  - The first run reported 6 issues, all in <code>wrangler</code>&#x27;s development toolchain (<code>esbuild</code>, <code>miniflare</code>, <code>sharp</code>, <code>undici</code>, <code>ws</code>). None of them is in deployed code.</p>
+<p>  - Non-breaking updates were applied (<code>npm audit fix</code>; <code>wrangler</code> 4.170.0).</p>
+<p>  - Re-run result: 0 vulnerabilities.</p>
+<ul>
+<li><strong>Artifact:</strong> <code>npm-audit-2026-12-01.json</code>.</li>
+</ul>
+<h2>4. DAST (dynamic smoke test)</h2>
+<ul>
+<li><strong>Target:</strong> the <code>stagehand-auth</code> Worker, run locally with <code>wrangler dev --env stagehand</code> and dummy non-secret credentials. No real tokens were used.</li>
+</ul>
+<table><tr><th>Request</th><th>Result</th></tr><tr><td><code>GET /health</code></td><td>200 <code>{&quot;ok&quot;:true,&quot;storage&quot;:&quot;cloudflare-kv&quot;}</code></td></tr><tr><td>Unknown route</td><td>404 <code>{&quot;error&quot;:&quot;Not found.&quot;}</code></td></tr><tr><td><code>GET /auth/zoom/start</code></td><td>302 to <code>zoom.us/oauth/authorize</code> with scope <code>user:read:token user:read:zak</code> and the Stagehand callback URL</td></tr><tr><td><code>POST /auth/zoom/sign-out</code></td><td>200 <code>{&quot;ok&quot;:true}</code></td></tr><tr><td><code>POST /api/zoom/join-credentials</code> without signing in</td><td>Refused: &quot;Zoom OAuth sign-in is required&quot;</td></tr><tr><td><code>GET /auth/zoom/callback</code> with a forged state</td><td>Refused: &quot;Invalid OAuth state.&quot;</td></tr><tr><td>Library routes</td><td>503 (switched off in this Worker)</td></tr></table>
+<ul>
+<li><strong>Observation:</strong> two refusals return HTTP 500 rather than a 4xx code. They expose no data. Using 4xx codes is tracked as an improvement.</li>
+<li><strong>Artifacts:</strong> the <code>dast-2026-12-01/</code> folder, with the headers and body of each request.</li>
+</ul>
+<h2>5. TLS</h2>
+<ul>
+<li><strong>Handshake:</strong> OpenSSL connected to <code>hanoutommyliu-source.github.io:443</code> using TLSv1.2, and the certificate verified (code 0).</li>
+<li><strong>Public pages:</strong> each of the following returned HTTP 200 over HTTPS.</li>
+</ul>
+<p>  - privacy</p>
+<p>  - terms of use</p>
+<p>  - support</p>
+<p>  - documentation</p>
+<p>  - development OAuth callback</p>
+<ul>
+<li><strong>Worker:</strong> the Cloudflare Worker is served over HTTPS on <code>workers.dev</code>.</li>
+</ul>
+<h2>6. Security policy (summary)</h2>
+<ul>
+<li>Least privilege:</li>
+</ul>
+<p>  - Zoom scopes are limited to the two the app needs.</p>
+<p>  - Cloudflare and GitHub access is held by the developer only.</p>
+<ul>
+<li>Secrets are stored only as Cloudflare Worker secrets and are rotated if exposure is suspected.</li>
+<li>Users can revoke access at any time, either by removing the app in the Zoom App Marketplace or with &quot;Change Zoom account&quot; in the app, which deletes the session&#x27;s tokens on the Worker.</li>
+</ul>
+<h2>7. Vulnerability management</h2>
+<ul>
+<li><strong>Sources:</strong> findings come from SAST, dependency audits, user reports (support email) and vendor advisories (Zoom SDK, Cloudflare, npm).</li>
+<li><strong>Response:</strong> findings are triaged within 5 business days.</li>
+<li><strong>Fix targets:</strong></li>
+</ul>
+<p>  - Critical or high: fixed or mitigated within 14 days.</p>
+<p>  - Others: fixed in the next release.</p>
+<h2>8. Incident management and response</h2>
+<ul>
+<li><strong>Suspected credential exposure or unauthorized access:</strong></li>
+</ul>
+<p>  1. Rotate the Zoom client secret and Worker secrets.</p>
+<p>  2. Revoke the affected tokens (KV sessions).</p>
+<p>  3. Investigate using the Worker logs.</p>
+<p>  4. Notify the affected users and Zoom where required.</p>
+<p>  5. Record the incident and its fix.</p>
+<ul>
+<li><strong>Contact:</strong> tommy@halio.org.</li>
+</ul>
+<h2>9. Infrastructure and dependency management</h2>
+<ul>
+<li><strong>Infrastructure:</strong> Cloudflare Workers and Workers KV, managed through <code>wrangler</code>; configuration lives in Git (<code>CloudflareWorker/wrangler.jsonc</code>).</li>
+<li><strong>Dependency updates:</strong> the Zoom Meeting SDK, .NET and npm packages are updated deliberately and rebuilt and re-tested before release.</li>
+<li><strong>Deployments:</strong> each one is recorded with its version ID so it can be rolled back.</li>
+</ul></body></html>
