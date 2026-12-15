@@ -101,8 +101,9 @@
         <p class="updated">Last updated: December 15, 2026</p>
       </header>
 
-      <p>Stagehand for Circling ("Stagehand") is a macOS and Windows app used by the facilitators of circling events to plan
-      and run Zoom breakout rooms. Stagehand is made and provided by Halio ("Halio", "we", "us"). This
+      <p>Stagehand for Circling is the Zoom app that the Stagehand apps sign in with; the Stagehand apps (currently Stagehand for Drop-in Circling) are
+      macOS and Windows apps used by the facilitators of circling events to plan and run Zoom breakout rooms. Both
+      are called "Stagehand" below. Stagehand is made and provided by Halio ("Halio", "we", "us"). This
       Privacy Policy explains how Halio collects, uses, shares, retains and protects personal information when
       you use Stagehand, and the rights you have over it. Halio is responsible for the personal information
       described here.</p>
@@ -120,7 +121,7 @@
         prompts, the circle schedule and link buttons.</li>
         <li>Attendance history: the dates each display name attended, kept so the app can suggest who is new.</li>
         <li>If the user signs in to the optional shared queue library: the user's Zoom user ID, which Zoom provides
-        after the user authorizes the "View a user" permission, and the prompt queues the user loads or saves.</li>
+        when the user signs in to the library (a separate sign-in, through Halio's ZGB Native Zoom app), and the prompt queues the user loads or saves.</li>
       </ul>
       <h2>How Information Is Collected</h2>
       <p>Information comes from three places: what you type into the app, what Zoom reports to the app while it is in
@@ -160,8 +161,9 @@
       require.</p>
       <h2>Retention</h2>
       <p>Local data stays on the computer until the user clears it (Settings, "Start a new evening" clears tonight's
-      roster and rooms) or deletes the app's data folder. Hosted OAuth tokens remain in Workers KV for the app
-      install's session until the user signs out ("Change Zoom account") or removes the app from Zoom. Shared queue
+      roster and rooms) or deletes the app's data folder. Hosted OAuth tokens remain in Workers KV until the user signs
+      out ("Change Zoom account"), which deletes them. Removing the app from Zoom revokes the tokens at Zoom, so the
+      stored copy can no longer be used; to have that copy deleted as well, email Halio. Shared queue
       library entries remain until the user deletes them; a library sign-in expires after 30 days or at sign-out.</p>
       <h2>Your Rights and Choices</h2>
       <p>Users may remove the app from their Zoom account in the Zoom App Marketplace (Manage, Added Apps), use
