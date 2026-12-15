@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Stagehand for Drop-in Circling Privacy Policy</title>
+    <title>Stagehand for Circling Privacy Policy</title>
     
     
     <style>
@@ -97,12 +97,18 @@
   <body>
     <main>
       <header>
-        <h1>Stagehand for Drop-in Circling Privacy Policy</h1>
-        <p class="updated">Last updated: December 1, 2026</p>
+        <h1>Stagehand for Circling Privacy Policy</h1>
+        <p class="updated">Last updated: December 15, 2026</p>
       </header>
 
-      <p>Stagehand for Drop-in Circling ("Stagehand") is a macOS and Windows app used by the facilitators of a drop-in circling event to plan
-      and run Zoom breakout rooms. This Privacy Policy explains how the app handles information.</p>
+      <p>Stagehand for Circling ("Stagehand") is a macOS and Windows app used by the facilitators of circling events to plan
+      and run Zoom breakout rooms. Stagehand is made and provided by Halio ("Halio", "we", "us"). This
+      Privacy Policy explains how Halio collects, uses, shares, retains and protects personal information when
+      you use Stagehand, and the rights you have over it. Halio is responsible for the personal information
+      described here.</p>
+      <h2>Who We Are</h2>
+      <p>Halio, based in Thailand, develops and operates Stagehand and its sign-in service and is the data
+      controller under Thailand's Personal Data Protection Act B.E. 2562 (2019) ("PDPA"). Contact: <a href="mailto:tommy@halio.org">tommy@halio.org</a>.</p>
       <h2>Information the App Uses</h2>
       <ul>
         <li>Zoom authorization information needed to join meetings and use permitted Zoom Meeting SDK features
@@ -116,19 +122,27 @@
         <li>If the user signs in to the optional shared queue library: the user's Zoom user ID, which Zoom provides
         after the user authorizes the "View a user" permission, and the prompt queues the user loads or saves.</li>
       </ul>
+      <h2>How Information Is Collected</h2>
+      <p>Information comes from three places: what you type into the app, what Zoom reports to the app while it is in
+      a meeting you join, and what Zoom returns when you authorize the app (OAuth). Halio does not buy
+      information about you, does not use cookies or trackers in the app, and does not collect analytics.</p>
       <h2>How Information Is Used</h2>
       <p>Stagehand uses this information to authorize with Zoom, join the meeting the user enters, create breakout
       rooms, assign and move participants, send breakout-room broadcast messages, post messages the user chooses to
       the meeting chat, tell the host privately which room to join, and alert the facilitator when someone leaves or
-      rejoins. The Zoom user ID is used only to identify the owner of queues in the optional shared queue library.</p>
+      rejoins. The Zoom user ID is used only to identify the owner of queues in the optional shared queue library.
+      Halio uses information only to provide the features you use; it does not use it for advertising, profiling
+      or automated decisions about people. The legal basis is performing the service you asked for and, for meeting
+      participants' display names, the legitimate interest of the event's facilitators in running their breakout
+      rooms (PDPA section 24(3) and 24(5); for users in the EU or UK, GDPR article 6(1)(b) and (f)).</p>
       <h2>Storage</h2>
       <p>Roster, roles, circle teams, room layouts, attendance history, prompts and settings are stored only on the
       user's computer (macOS Application Support, or Windows local application data). They are not uploaded.</p>
       <p>The app does not keep Zoom OAuth access or refresh tokens on the computer. The hosted backend, a Cloudflare
-      Worker operated by the developer, exchanges the Zoom authorization code and stores the Zoom OAuth tokens in
+      Worker operated by Halio, exchanges the Zoom authorization code and stores the Zoom OAuth tokens in
       Cloudflare Workers KV under a random session ID for this app install, so it can issue short-lived join
       credentials.</p>
-      <p>The optional shared queue library is the same service used by the developer's ZGB Native app. It is stored
+      <p>The optional shared queue library is the same service used by Halio's ZGB Native app. It is stored
       in a Cloudflare D1 database and holds the user's Zoom user ID, their library role, the queues they save, and a
       one-way hash of their library sign-in credential; the credential itself stays on the user's device (macOS
       Keychain or Windows Credential Manager).</p>
@@ -136,29 +150,46 @@
       <p>Stagehand sends meeting requests to Zoom only to authorize, join, and carry out actions the facilitator
       starts or turns on: opening and closing breakout rooms, moving participants, broadcasting prompts and posting
       chat messages. Messages are sent to participants only when the facilitator chooses to send them. Stagehand does
-      not send participant names or attendance history to the developer or anyone else, does not sell personal
-      information, and does not send analytics or diagnostic reports. Cloudflare, as the hosting provider, and the
-      developer's Cloudflare account administrators can technically access stored backend data.</p>
+      not send participant names or attendance history to Halio or anyone else, does not sell personal
+      information, and does not send analytics or diagnostic reports. Halio uses these service providers, which
+      process data only on Halio's behalf: Zoom Video Communications (meetings and authorization) and Cloudflare
+      (hosting of the sign-in service and library). Cloudflare and Halio's Cloudflare account administrators can
+      technically access stored backend data. Halio may disclose information if required by law. These providers
+      may process data outside Thailand and outside your country (for example in the United States);
+      Halio relies on their contractual data-protection safeguards, as the PDPA and other applicable laws
+      require.</p>
       <h2>Retention</h2>
       <p>Local data stays on the computer until the user clears it (Settings, "Start a new evening" clears tonight's
       roster and rooms) or deletes the app's data folder. Hosted OAuth tokens remain in Workers KV for the app
       install's session until the user signs out ("Change Zoom account") or removes the app from Zoom. Shared queue
       library entries remain until the user deletes them; a library sign-in expires after 30 days or at sign-out.</p>
-      <h2>User Choices and Data Subject Rights</h2>
+      <h2>Your Rights and Choices</h2>
       <p>Users may remove the app from their Zoom account in the Zoom App Marketplace (Manage, Added Apps), use
       "Change Zoom account" in the app to clear the hosted token for this install, sign out of the queue library,
-      and delete the app and its local data folder. Users may request access, correction, deletion, restriction,
-      objection or portability of personal information handled by the developer using the contact email on the
-      <a href="https://stagehand.halio.org/support/">Support</a> page. Available rights depend on applicable law and location.</p>
+      and delete the app and its local data folder.</p>
+      <p>Under the PDPA, and depending on where you live other laws such as the EU/UK GDPR or US state privacy laws,
+      you have the right to: know what personal information Halio holds about you and
+      get a copy (access and portability); have it corrected; have it deleted; restrict or object to its processing;
+      withdraw consent at any time; and complain to a data-protection authority (in Thailand, the Personal Data
+      Protection Committee, PDPC; elsewhere, your local authority). To use any of these
+      rights, email <a href="mailto:tommy@halio.org?subject=Stagehand%20privacy%20request">tommy@halio.org</a>. Halio will
+      confirm your identity (for example by asking you to sign in with the Zoom account concerned) and reply within
+      30 days. Halio will not treat you differently for using your rights. Information stored only on your own
+      computer is not held by Halio; you can view or delete it yourself.</p>
+      <h2>Children</h2>
+      <p>Stagehand is meant for adult event facilitators and is not directed to minors. Halio does not knowingly
+      collect minors' personal information; if you believe it has, contact Halio and it will be deleted.</p>
       <h2>Security</h2>
-      <p>Stagehand keeps event data local and uses Zoom authorization for Zoom access. Do not share meeting
+      <p>Stagehand keeps event data local and uses Zoom authorization for Zoom access. Backend traffic uses HTTPS
+      (TLS 1.2 or later), OAuth tokens are stored server-side only, and library credentials are stored as one-way
+      hashes. Do not share meeting
       passcodes, OAuth tokens or private credentials in support requests or public comments.</p>
       <h2>Changes</h2>
       <p>This policy may be updated as the app changes. The updated version will be posted at this address with a
-      new date.</p>
+      new date; significant changes will also be noted in the app's release notes.</p>
       <h2>Contact</h2>
-      <p>For privacy questions, use the contact email on the <a href="https://stagehand.halio.org/support/">Support</a> page.</p>
-      <p class="notice">Stagehand for Drop-in Circling is designed for use with Zoom meetings by users who have the required meeting permissions. It is not affiliated with, endorsed by, or sponsored by Zoom Video Communications, Inc.</p>
+      <p>For privacy questions or requests, contact Halio at <a href="mailto:tommy@halio.org">tommy@halio.org</a>.</p>
+      <p class="notice">Stagehand for Circling is made and provided by Halio. It is designed for use with Zoom meetings by users who have the required meeting permissions. It is not affiliated with, endorsed by, or sponsored by Zoom Video Communications, Inc.</p>
     </main>
   </body>
 </html>
